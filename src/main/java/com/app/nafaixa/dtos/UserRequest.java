@@ -1,0 +1,4 @@
+package com.app.nafaixa.dtos;
+
+public record UserRequest(String name, String email, String password) {
+}

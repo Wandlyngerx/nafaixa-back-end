@@ -1,6 +1,7 @@
 package com.app.nafaixa.services;
 
 import com.app.nafaixa.exceptions.custom.ExternalException;
+import com.app.nafaixa.exceptions.custom.InternalApiException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -23,7 +24,7 @@ public class S3Service {
         this.s3Client = s3Client;
     }
 
-    public String uploadFile(MultipartFile file) throws IOException {
+    public String uploadFile(MultipartFile file)  {
         String key = UUID.randomUUID() + "_" + file.getOriginalFilename();
 
         PutObjectRequest request = PutObjectRequest.builder()
@@ -37,6 +38,8 @@ public class S3Service {
             return getFileUrl(key);
         }catch (S3Exception e){
             throw new ExternalException("erro ao fazer o upload da imagem"+e.getMessage());
+        } catch (IOException e) {
+            throw new InternalApiException("erro ao pegar dados do arquivo"+ e.getMessage());
         }
 
 

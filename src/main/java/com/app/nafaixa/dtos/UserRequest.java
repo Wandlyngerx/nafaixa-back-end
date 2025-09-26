@@ -1,4 +1,7 @@
 package com.app.nafaixa.dtos;
 
-public record UserRequest(String name, String email, String password) {
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
+public record UserRequest(@NotBlank String name, @Email String email, @NotBlank String password) {
 }

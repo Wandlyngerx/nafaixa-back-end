@@ -25,15 +25,12 @@ public class ReportService {
     @Autowired
     private S3Service s3Service;
 
-    public ReportResponse save(String reportReques, MultipartFile file, User user) throws IOException {
+    public ReportResponse save(ReportRequest reportRequest, MultipartFile file, User user) {
         ObjectMapper mapper = new ObjectMapper();
-        ReportRequest reportRequest = mapper.readValue(reportReques, ReportRequest.class);
 
         String urlImage = s3Service.uploadFile(file);
 
-
         NominatimResponse nominatimAddress = geoService.getFullAddress(reportRequest.lat(), reportRequest.lon());
-
 
 
         Address address = new Address();

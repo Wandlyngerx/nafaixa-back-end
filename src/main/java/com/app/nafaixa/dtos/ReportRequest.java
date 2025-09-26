@@ -1,4 +1,7 @@
 package com.app.nafaixa.dtos;
 
-public record ReportRequest(String title, String description, double lat, double lon) {
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+public record ReportRequest(@NotBlank String title, @NotBlank String description, @NotNull double lat, @NotNull double lon) {
 }

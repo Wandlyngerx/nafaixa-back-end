@@ -7,6 +7,7 @@ import com.app.nafaixa.entities.Report;
 import com.app.nafaixa.entities.User;
 import com.app.nafaixa.services.ReportService;
 import com.app.nafaixa.services.UserService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -24,7 +25,7 @@ public class ReportController {
     private ReportService reportService;
 
     @PostMapping
-    public ResponseEntity<ReportResponse> saveReport(@RequestPart("data") String reportRequest, @RequestPart("file") MultipartFile file, @AuthenticationPrincipal User user) throws IOException {
+    public ResponseEntity<ReportResponse> saveReport(@Valid @RequestPart("data") ReportRequest reportRequest, @RequestPart("file") MultipartFile file, @AuthenticationPrincipal User user) {
         ;
         return ResponseEntity.ok().body(this.reportService.save(reportRequest, file, user));
     }

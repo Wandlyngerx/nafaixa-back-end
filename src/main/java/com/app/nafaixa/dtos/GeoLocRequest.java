@@ -1,4 +1,6 @@
 package com.app.nafaixa.dtos;
 
-public record GeoLocRequest(double lat, double lon) {
+import jakarta.validation.constraints.NotNull;
+
+public record GeoLocRequest(@NotNull double lat, @NotNull double lon) {
 }

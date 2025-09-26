@@ -39,4 +39,5 @@ public class ReportController {
     public ResponseEntity<List<Report>> findAllReportsMap(){
         return ResponseEntity.ok().body(this.reportService.findAll());
     }
+
 }

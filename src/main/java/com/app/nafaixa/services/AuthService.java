@@ -39,7 +39,6 @@ public class AuthService {
             throw new LoginApiException("emial ou senha invalidos");
         }
 
-
         token = jwtService.generateToken(user);
         return new LoginResponse(token, user.getName());
     }

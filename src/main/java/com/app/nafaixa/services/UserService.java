@@ -23,7 +23,6 @@ public class UserService {
         user.setPassword(userRequest.password());
         this.userRepository.save(user);
     }
-
     public List<User> findAll(){
         return this.userRepository.findAll();
     }

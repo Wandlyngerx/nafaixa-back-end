@@ -9,7 +9,6 @@ public class NafaixaApplication {
 
 	public static void main(String[] args) {
 
-
         SpringApplication.run(NafaixaApplication.class, args);
 	}
 

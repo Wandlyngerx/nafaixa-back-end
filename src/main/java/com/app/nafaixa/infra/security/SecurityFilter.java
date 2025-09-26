@@ -31,7 +31,6 @@ public class SecurityFilter extends OncePerRequestFilter {
         String token = this.recoverToken(request);
         String login = this.jwtService.validateToken(token);
 
-
         if (login!=null){
             User user = this.userRepository.findByEmail(login).orElseThrow(()-> new RuntimeException("user nao encontradoo"));
             var authorities = Collections.singletonList(new SimpleGrantedAuthority("USER"));

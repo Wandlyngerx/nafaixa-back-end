@@ -16,7 +16,6 @@ import java.time.ZoneOffset;
 public class JwtService {
     private String secret = "secret";
 
-
     public String generateToken(User user){
         try{
             Algorithm algorithm = Algorithm.HMAC256(secret);

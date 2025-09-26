@@ -32,7 +32,6 @@ public class ReportService {
 
         NominatimResponse nominatimAddress = geoService.getFullAddress(reportRequest.lat(), reportRequest.lon());
 
-
         Address address = new Address();
         address.setCity(nominatimAddress.getAddress().getCity());
         address.setStreet(nominatimAddress.getDisplay_name().split(",")[0]);

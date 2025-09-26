@@ -42,7 +42,6 @@ public class S3Service {
             throw new InternalApiException("erro ao pegar dados do arquivo"+ e.getMessage());
         }
 
-
     }
 
     public String getFileUrl(String key) {

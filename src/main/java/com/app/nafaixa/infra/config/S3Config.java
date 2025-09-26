@@ -23,7 +23,6 @@ public class S3Config {
     @Value("${aws.s3.secretKey}")
     String secretKey;
 
-
     @Bean
     public S3Client s3Client() {
 

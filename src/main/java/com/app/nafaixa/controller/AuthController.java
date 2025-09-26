@@ -29,4 +29,5 @@ public class AuthController {
         LoginResponse loginResponse = this.authService.login(loginRequest);
         return ResponseEntity.ok().body(loginResponse);
     }
+
 }

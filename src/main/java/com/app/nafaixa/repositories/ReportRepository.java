@@ -11,5 +11,4 @@ import java.util.UUID;
 public interface ReportRepository extends JpaRepository<Report, Long> {
     List<Report> findByUserId(UUID id);
     boolean existsByAddress_Street(String street);
-
 }

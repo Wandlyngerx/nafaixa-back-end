@@ -20,8 +20,6 @@ public class AddressController {
     @Autowired
     private ReportService reportService;
 
-
-
     @PostMapping("/exist")
     public ResponseEntity<ReportExistResponse> existsReport(@Valid @RequestBody GeoLocRequest geoLoc) {
 

@@ -17,7 +17,6 @@ import java.time.format.DateTimeFormatter;
 @ControllerAdvice
 public class ExceptionHandlerController extends ResponseEntityExceptionHandler {
 
-
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<ExceptionErrorMessage> NotFoundException(NotFoundException e){
         String timestamp = LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);

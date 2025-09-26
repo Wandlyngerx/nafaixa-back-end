@@ -1,6 +1,5 @@
 package com.app.nafaixa.dtos;
 
-
 import com.app.nafaixa.entities.NominatimAddress;
 import lombok.Getter;
 import lombok.Setter;

@@ -17,24 +17,6 @@ public class GeoService {
         this.restClient = builder.baseUrl("https://nominatim.openstreetmap.org").build();
     }
 
-    public String getAddress(double lat, double lon) {
-        NominatimResponse response = restClient.get()
-                .uri(uriBuilder -> uriBuilder
-                        .path("/reverse")
-                        .queryParam("lat", lat)
-                        .queryParam("lon", lon)
-                        .queryParam("format", "json")
-                        .build())
-                .retrieve()
-                .body(NominatimResponse.class);
-
-        if (response != null && response.getAddress() != null) {
-            NominatimAddress address = response.getAddress();
-            return "Cidade: " + address.getCity() + ", Estado: " + address.getState() + ", País: " + address.getCountry();
-        } else {
-            throw new NotFoundException( "Endereço não encontrado");}
-    }
-
     public NominatimResponse getFullAddress(double lat, double lon) {
         try{
             return restClient.get()
@@ -51,7 +33,6 @@ public class GeoService {
         }
 
     }
-
 
     public String  getStreet(double lat, double lon){
         NominatimResponse nominatimResponse = getFullAddress( lat, lon);
